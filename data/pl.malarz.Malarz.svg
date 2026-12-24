@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="tlo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f5560"/>
+      <stop offset="1" stop-color="#12363f"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#tlo)"/>
+  <!-- pociągnięcie farbą w kształcie litery M -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 96 C28 70 30 48 36 36 C46 46 54 60 62 74" stroke="#e38726" stroke-width="15"/>
+    <path d="M62 74 C68 62 74 52 82 42" stroke="#f3c24a" stroke-width="15"/>
+    <path d="M90 58 C93 70 94 84 94 96" stroke="#e9e2d3" stroke-width="15"/>
+  </g>
+  <!-- pędzel -->
+  <g transform="rotate(38 88 40)">
+    <path d="M80 52 C78 42 84 38 88 28 C92 38 98 42 96 52 Z" fill="#f3c24a" transform="rotate(180 88 41)"/>
+    <rect x="80" y="17" width="16" height="14" rx="2" fill="#c9d2d3"/>
+    <path d="M81 17 L84.5 -1 Q88 -6 91.5 -1 L95 17 Z" fill="#b3412c"/>
+  </g>
+</svg>

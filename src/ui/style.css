@@ -1,0 +1,74 @@
+/* Tło, na którym leży kartka. */
+.stage { background-color: shade(@window_bg_color, 0.93); }
+.ruler { background-color: @window_bg_color; color: @window_fg_color; }
+
+/* Pływające panele nad obrazem. */
+.panel {
+  background-color: @popover_bg_color;
+  color: @popover_fg_color;
+  border-radius: 18px;
+  padding: 6px;
+  box-shadow:
+    0 0 0 1px alpha(black, 0.05),
+    0 1px 3px alpha(black, 0.10),
+    0 8px 24px alpha(black, 0.12);
+}
+.panel separator.horizontal { margin: 4px 6px; }
+.panel separator.vertical { margin: 6px 4px; }
+.panel button { min-height: 36px; border-radius: 12px; }
+.panel button.tool { min-width: 38px; min-height: 38px; padding: 0; }
+.panel button.tool:checked, .panel .active > button {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+.panel .shapes > button { min-width: 38px; min-height: 38px; padding: 0; }
+.panel scale { min-width: 150px; }
+.panel .value { min-width: 46px; }
+.panel dropdown > button { padding-left: 8px; }
+
+popover .shape { min-width: 40px; min-height: 40px; padding: 0; border-radius: 10px; }
+
+button.swatch, button.well {
+  padding: 0; min-width: 24px; min-height: 24px; border-radius: 99px;
+  background: none; box-shadow: none;
+}
+button.swatch:hover, button.well:hover { background-color: alpha(currentColor, 0.10); }
+button.well { min-width: 40px; min-height: 40px; }
+
+.info { font-size: 0.86em; padding: 7px 14px; border-radius: 99px; }
+.hint { font-size: 0.92em; padding: 8px 16px; border-radius: 99px; }
+.panel button.zoom { min-width: 34px; min-height: 34px; padding: 0; }
+.panel button.zoom.undo { min-width: 22px; padding: 0 8px; font-weight: 600; font-size: 0.92em; }
+.panel .zoom-value > button { min-width: 62px; min-height: 34px; padding: 0 6px; font-weight: 600; }
+
+.keycap {
+  font-size: 0.86em; font-weight: 600; padding: 3px 9px; border-radius: 7px;
+  background-color: alpha(currentColor, 0.09);
+}
+
+/* Komunikaty mają wypływać nad dolnym panelem, a nie na nim. */
+toastoverlay > toast { margin-bottom: 146px; }
+
+/* Panel warstw i elementów. */
+.panel.layers { padding: 8px 10px; }
+.layers button { min-height: 34px; }
+.layers button.wide { padding: 0 14px; }
+.layers button.wide.flat { font-weight: 500; }
+.layers scale.short { min-width: 90px; }
+.layers button.tool { min-width: 36px; min-height: 34px; }
+.strip { padding-bottom: 0; }
+.group { background-color: alpha(currentColor, 0.055); border-radius: 13px; padding: 4px 5px 5px 5px; }
+.group.selected { box-shadow: inset 0 0 0 2px @accent_bg_color; }
+.group-head { padding: 0 1px 0 7px; font-size: 0.86em; font-weight: 700; border-radius: 9px; }
+.tile { padding: 4px 4px 3px 4px; border-radius: 10px; }
+.tile.paper { margin-bottom: 5px; }
+.tile:hover { background-color: alpha(currentColor, 0.07); }
+.tile.selected { background-color: @accent_bg_color; color: @accent_fg_color; }
+.tile-name { font-size: 0.78em; }
+.thumb { border-radius: 7px; box-shadow: 0 0 0 1px alpha(currentColor, 0.18); }
+.layers button.small { min-width: 24px; min-height: 22px; padding: 0; border-radius: 7px; }
+/* Oko pokazuje się po najechaniu albo wtedy, gdy element jest ukryty. */
+.layers button.eye { opacity: 0; margin: 2px; min-width: 20px; min-height: 18px; background-color: alpha(black, 0.62); color: white; transition: opacity 120ms; }
+.tile:hover button.eye, .layers button.eye.off, .layers button.eye:focus { opacity: 1; }
+.drop-before { box-shadow: inset 3px 0 @accent_bg_color; }
+.drop-after { box-shadow: inset -3px 0 @accent_bg_color; }

@@ -1,0 +1,24 @@
+[package]
+name = "malarz"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Malarz – prosty edytor graficzny w Ruście, GTK 4 i libadwaita"
+license = "MIT"
+
+[dependencies]
+gtk = { version = "0.11", package = "gtk4", features = ["v4_10"] }
+pangocairo = "0.22"
+bytemuck = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif", "webp", "tiff", "ico"] }
+adw = { version = "0.9", package = "libadwaita", features = ["v1_5"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+roxmltree = "0.21"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# Pętle po pikselach bez optymalizacji są zbyt wolne, by wygodnie rysować.
+[profile.dev]
+opt-level = 1
